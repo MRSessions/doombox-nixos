@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Move the focused Niri tile into the neighboring column toward screen center."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+
+def query(name):
+    return json.loads(subprocess.check_output(["niri", "msg", "-j", name]))
+
+
+def columns_on_workspace(windows, workspace_id):
+    columns = {}
+    for window in windows:
+        position = window["layout"]["pos_in_scrolling_layout"]
+        if window["workspace_id"] == workspace_id and position is not None:
+            columns.setdefault(position[0], set()).add(window["id"])
+    return columns
+
+
+def stack():
+    windows = query("windows")
+    focused = next((w for w in windows if w["is_focused"]), None)
+    if not focused or focused["layout"]["pos_in_scrolling_layout"] is None:
+        return
+    layout = focused["layout"]
+    column = layout["pos_in_scrolling_layout"][0]
+    workspace = focused["workspace_id"]
+    columns = columns_on_workspace(windows, workspace)
+    neighbors = [step for step in (-1, 1) if column + step in columns]
+    if not neighbors:
+        return
+    if len(neighbors) == 1:
+        step = neighbors[0]
+    else:
+        origin = layout["tile_pos_in_workspace_view"]
+        output = query("focused-output")
+        if origin is None or not output or not output["logical"]:
+            return
+        center = origin[0] + layout["tile_size"][0] / 2
+        step = 1 if center <= output["logical"]["width"] / 2 else -1
+
+    target = columns[column + step]
+    window_id = focused["id"]
+    direction = "right" if step == 1 else "left"
+    move = ["niri", "msg", "action", "consume-or-expel-window-" + direction,
+            "--id", str(window_id)]
+    subprocess.run(move, check=True)
+    if len(columns[column]) == 1:
+        return
+
+    # From a stack, Niri first detaches the tile. Merge it once its new
+    # column appears and the intended neighbor is still beside it.
+    for _ in range(25):
+        windows = query("windows")
+        active = next((w for w in windows if w["is_focused"]), None)
+        if not active or active["id"] != window_id or active["workspace_id"] != workspace:
+            return
+        position = active["layout"]["pos_in_scrolling_layout"]
+        if position is None:
+            return
+        columns = columns_on_workspace(windows, workspace)
+        col = position[0]
+        if columns[col] == {window_id} and target.intersection(columns.get(col + step, ())):
+            subprocess.run(move, check=True)
+            return
+        time.sleep(0.01)
+
+
+if __name__ == "__main__":
+    lock = Path(os.environ["XDG_RUNTIME_DIR"]) / "niri-stack-with-neighbor.lock"
+    with lock.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            pass
+        else:
+            stack()
