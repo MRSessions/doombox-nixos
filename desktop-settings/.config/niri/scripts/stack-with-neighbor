@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Move the focused Niri tile into the neighboring column toward screen center."""
+"""Stack the focused Niri tile with a neighbor or detach it to the right."""
+import argparse
 import fcntl
 import json
 import os
@@ -21,7 +22,12 @@ def columns_on_workspace(windows, workspace_id):
     return columns
 
 
-def stack():
+def move_tile(window_id, direction):
+    subprocess.run(["niri", "msg", "action", "consume-or-expel-window-" + direction,
+                    "--id", str(window_id)], check=True)
+
+
+def move_focused_tile(detach):
     windows = query("windows")
     focused = next((w for w in windows if w["is_focused"]), None)
     if not focused or focused["layout"]["pos_in_scrolling_layout"] is None:
@@ -30,6 +36,12 @@ def stack():
     column = layout["pos_in_scrolling_layout"][0]
     workspace = focused["workspace_id"]
     columns = columns_on_workspace(windows, workspace)
+    window_id = focused["id"]
+    if detach:
+        if len(columns[column]) > 1:
+            move_tile(window_id, "right")
+        return
+
     neighbors = [step for step in (-1, 1) if column + step in columns]
     if not neighbors:
         return
@@ -44,11 +56,8 @@ def stack():
         step = 1 if center <= output["logical"]["width"] / 2 else -1
 
     target = columns[column + step]
-    window_id = focused["id"]
     direction = "right" if step == 1 else "left"
-    move = ["niri", "msg", "action", "consume-or-expel-window-" + direction,
-            "--id", str(window_id)]
-    subprocess.run(move, check=True)
+    move_tile(window_id, direction)
     if len(columns[column]) == 1:
         return
 
@@ -65,12 +74,15 @@ def stack():
         columns = columns_on_workspace(windows, workspace)
         col = position[0]
         if columns[col] == {window_id} and target.intersection(columns.get(col + step, ())):
-            subprocess.run(move, check=True)
+            move_tile(window_id, direction)
             return
         time.sleep(0.01)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--detach", action="store_true", help="detach the tile into its own column")
+    args = parser.parse_args()
     lock = Path(os.environ["XDG_RUNTIME_DIR"]) / "niri-stack-with-neighbor.lock"
     with lock.open("a") as handle:
         try:
@@ -78,4 +90,4 @@ if __name__ == "__main__":
         except BlockingIOError:
             pass
         else:
-            stack()
+            move_focused_tile(args.detach)

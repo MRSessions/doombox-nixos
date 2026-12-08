@@ -78,7 +78,7 @@ binds {
     Mod+BracketRight                    { consume-or-expel-window-right; }
 
     Mod+Comma repeat=false hotkey-overlay-title="Stack focused window in neighboring column" { spawn "/home/doomiestdoom/.config/niri/scripts/stack-with-neighbor"; }
-    Mod+Period                          { expel-window-from-column; }
+    Mod+Period repeat=false hotkey-overlay-title="Detach focused window into its own column" { spawn "/home/doomiestdoom/.config/niri/scripts/stack-with-neighbor" "--detach"; }
 
     Mod+R                               { switch-preset-column-width; }
     Mod+Shift+R                         { switch-preset-column-width-back; }
