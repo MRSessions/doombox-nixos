@@ -1,0 +1,1140 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/scene.svg",
+        "name": "Smart Scene Switcher",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/scene.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch scenes. In studio mode: first press to preview, second press to go live. Shows a live picture with a red (live) or green (preview) frame.",
+        "uuid": "de.felitendo.obs-tools.smartscene",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {
+        "double": "none",
+        "hold": "none",
+        "liveColor": "#E5484D",
+        "press": "live",
+        "previewColor": "#30A46C",
+        "previewFit": "fill",
+        "previewInterval": 2,
+        "scene": "Desktop",
+        "showPreview": true,
+        "showTitle": true,
+        "title": ""
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/scene.svg",
+        "name": "Smart Scene Switcher",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/scene.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch scenes. In studio mode: first press to preview, second press to go live. Shows a live picture with a red (live) or green (preview) frame.",
+        "uuid": "de.felitendo.obs-tools.smartscene",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "double": "none",
+        "hold": "none",
+        "liveColor": "#E5484D",
+        "press": "live",
+        "previewColor": "#30A46C",
+        "previewFit": "fill",
+        "previewInterval": 2,
+        "scene": "BRB",
+        "showPreview": true,
+        "showTitle": true,
+        "title": ""
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/local.doombox.clock.sdPlugin/icons/clock.svg",
+        "name": "Current Time",
+        "plugin": "local.doombox.clock.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#151a23",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.clock.sdPlugin/icons/clock.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Show the current local time.",
+        "uuid": "local.doombox.clock.time",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#151a23",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/stream.svg",
+        "name": "Streaming Toggle",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/stream.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/stream-on.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Start or stop streaming, on this PC or on another OBS in your network.",
+        "uuid": "de.felitendo.obs-tools.streamtoggle",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.3.0",
+      "current_state": 0,
+      "settings": {
+        "hold": "stop",
+        "mode": "start"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/stream.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/stream-on.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.4.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Default",
+        "clockwise": "Default",
+        "device": "n4-470B03781C3C",
+        "profile": "Streaming/Setup"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-audio.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Setup",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+        "name": "Discord Toggle Mute",
+        "plugin": "local.doombox.discord-voice.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unmuted",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-1.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Muted",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-unavailable.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unavailable",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Toggle your Discord microphone and show its current state.",
+        "uuid": "local.doombox.discord-voice.mute",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.5.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+          "image_override": "0-console-mic.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unmuted",
+          "text_override": "Discord mic",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-1.svg",
+          "image_override": "1-console-micoff.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Muted",
+          "text_override": "Mic muted",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-unavailable.svg",
+          "image_override": "2-console-micunknown.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unavailable",
+          "text_override": "No Discord",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+        "name": "Discord Toggle Deafen",
+        "plugin": "local.doombox.discord-voice.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Undeafened",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-1.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Deafened",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-unavailable.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unavailable",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Toggle Discord deafen and show its current state.",
+        "uuid": "local.doombox.discord-voice.deafen",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+          "image_override": "0-console-headphones.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Undeafened",
+          "text_override": "Voice on",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-1.svg",
+          "image_override": "1-console-deaf.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Deafened",
+          "text_override": "Deafened",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-unavailable.svg",
+          "image_override": "2-console-phonesunknown.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unavailable",
+          "text_override": "No Discord",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/local.doombox.twitch-stream-viewers.sdPlugin/icons/viewers.svg",
+        "name": "Twitch Viewers",
+        "plugin": "local.doombox.twitch-stream-viewers.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#16101f",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.twitch-stream-viewers.sdPlugin/icons/viewers.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Show the current Twitch viewer count or Offline.",
+        "uuid": "local.doombox.twitch-stream-viewers.count",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {
+        "channelId": "134858713"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#16101f",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/health.svg",
+        "name": "Stream Health",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/health.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Bitrate, dropped frames and a green, yellow or red light for your stream.",
+        "uuid": "de.felitendo.obs-tools.streamhealth",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "badDrops": 5,
+        "show": "time",
+        "warnDrops": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.9.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Default",
+        "clockwise": "Default",
+        "device": "n4-470B03781C3C",
+        "profile": "Default"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-home.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Home",
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": [
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "/home/doomiestdoom/.config/opendeck/plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume.svg",
+          "layout": "layouts/volume-meter.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Mute",
+            "rotate": "Volume",
+            "touch": "Mute"
+          }
+        },
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/volume.svg",
+        "name": "Volume (Dial)",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Turn the dial to change the volume of an audio source, with a live level meter. Press or touch to mute.",
+        "uuid": "de.felitendo.obs-tools.inputvolume",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.0.0",
+      "current_state": 0,
+      "settings": {
+        "input": "Mic/Aux",
+        "pressAction": "mute",
+        "step": 1,
+        "unit": "db"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#281a2d",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume-key.svg",
+          "image_override": "0-knob-mic.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "OBS mic",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "/home/doomiestdoom/.config/opendeck/plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume.svg",
+          "layout": "layouts/volume-meter.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Mute",
+            "rotate": "Volume",
+            "touch": "Mute"
+          }
+        },
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/volume.svg",
+        "name": "Volume (Dial)",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Turn the dial to change the volume of an audio source, with a live level meter. Press or touch to mute.",
+        "uuid": "de.felitendo.obs-tools.inputvolume",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.1.0",
+      "current_state": 0,
+      "settings": {
+        "input": "Stream Desktop Audio",
+        "pressAction": "mute",
+        "step": 1,
+        "unit": "db"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#281a2d",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/encoder/volume-key.svg",
+          "image_override": "0-knob-monitor.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 9,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Desktop audio",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+          "layout": "layouts/now-playing.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Set OBS volume to -30 dB",
+            "rotate": "Adjust OBS volume by 1 dB per tick",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+        "name": "FiiO Now Playing & OBS Volume",
+        "plugin": "local.doombox.fiio-now-playing.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Show the current FiiO track and adjust the Music (FiiO USB) input in OBS.",
+        "uuid": "local.doombox.fiio-now-playing.display",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.2.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#102320",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+          "image_override": "0-knob-fiio.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "FiiO",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/local.doombox.plasma-volume.sdPlugin/icons/volume.svg",
+          "layout": "layouts/volume-meter.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Toggle system mute",
+            "rotate": "Adjust system volume",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/local.doombox.plasma-volume.sdPlugin/icons/volume.svg",
+        "name": "System Audio",
+        "plugin": "local.doombox.plasma-volume.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.plasma-volume.sdPlugin/icons/volume-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Control your system audio using the Plasma volume shortcuts.",
+        "uuid": "local.doombox.plasma-volume.output",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.3.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101d2b",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.plasma-volume.sdPlugin/icons/volume-key.svg",
+          "image_override": "0-knob-speaker.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "System",
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

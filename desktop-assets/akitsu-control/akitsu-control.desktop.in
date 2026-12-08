@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Akitsu Control
+Comment=Configure the Vancer Akitsu Medium 3950
+Exec=@APP_DIR@/run.sh
+Icon=akitsu-control
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupNotify=true

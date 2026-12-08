@@ -1,0 +1,19 @@
+{
+  "Author": "Local",
+  "Name": "Clock",
+  "Description": "Display the computer's local time.",
+  "Version": "1.0.0",
+  "Category": "Clock",
+  "Icon": "icons/clock",
+  "CodePathLin": "plugin.py",
+  "OS": [{"Platform": "linux"}],
+  "Actions": [{
+    "UUID": "local.doombox.clock.time",
+    "Name": "Current Time",
+    "Icon": "icons/clock",
+    "Tooltip": "Show the current local time.",
+    "Controllers": ["Keypad"],
+    "SupportedInMultiActions": false,
+    "States": [{"Image": "icons/clock", "ShowTitle": false}]
+  }]
+}

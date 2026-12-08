@@ -1,0 +1,3 @@
+[default-nodes]
+default.configured.audio.source=easyeffects_source
+default.configured.audio.sink=alsa_output.usb-Generic_USB_Audio-00.HiFi__Speaker__sink

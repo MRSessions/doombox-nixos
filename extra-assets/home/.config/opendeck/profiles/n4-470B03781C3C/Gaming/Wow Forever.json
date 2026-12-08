@@ -1,0 +1,678 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/run/current-system/sw/bin/gtk-launch net.lutris.wow-forever"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-wow.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Play WoW",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/run/current-system/sw/bin/dolphin '/run/media/doomiestdoom/GameDrive/Battle.net/World of Warcraft/_forever_/Interface/AddOns'"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-folder.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "AddOns",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/run/current-system/sw/bin/gtk-launch local.wow-ai-bridge"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-bridge.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Start bridge",
+          "underline": false
+        }
+      ]
+    },
+    null,
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+        "name": "Discord Toggle Mute",
+        "plugin": "local.doombox.discord-voice.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unmuted",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-1.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Muted",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-unavailable.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unavailable",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Toggle your Discord microphone and show its current state.",
+        "uuid": "local.doombox.discord-voice.mute",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.5.0",
+      "current_state": 1,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-0.svg",
+          "image_override": "0-console-mic.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unmuted",
+          "text_override": "Discord mic",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-1.svg",
+          "image_override": "1-console-micoff.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Muted",
+          "text_override": "Mic muted",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/mute-unavailable.svg",
+          "image_override": "2-console-micunknown.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unavailable",
+          "text_override": "No Discord",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+        "name": "Discord Toggle Deafen",
+        "plugin": "local.doombox.discord-voice.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Undeafened",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-1.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Deafened",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-unavailable.svg",
+            "image_override": null,
+            "image_scale": 70,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "Unavailable",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Toggle Discord deafen and show its current state.",
+        "uuid": "local.doombox.discord-voice.deafen",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-0.svg",
+          "image_override": "0-console-headphones.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Undeafened",
+          "text_override": "Voice on",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-1.svg",
+          "image_override": "1-console-deaf.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Deafened",
+          "text_override": "Deafened",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.discord-voice.sdPlugin/icons/deafen-unavailable.svg",
+          "image_override": "2-console-phonesunknown.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Unavailable",
+          "text_override": "No Discord",
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Streaming",
+        "clockwise": "Streaming",
+        "device": "n4-470B03781C3C",
+        "profile": "Streaming"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-stream.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Streaming",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.9.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Gaming",
+        "clockwise": "Gaming",
+        "device": "n4-470B03781C3C",
+        "profile": "Gaming"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-back.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Gaming",
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": [
+    null,
+    null,
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "layout": "layouts/soomfon-home.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Return to Home",
+            "rotate": "Return to Home",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.3.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101d2b",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-knob-home.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Home",
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

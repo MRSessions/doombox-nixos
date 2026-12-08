@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">
+      <rect width="144" height="144" rx="12" fill="#151a23"/>
+      <g text-anchor="middle" font-family="sans-serif" font-weight="700">
+        <text x="72" y="81" fill="#f4f7fd" font-size="42">9:59</text>
+        <text x="72" y="110" fill="#a8c7f0" font-size="20">PM</text>
+      </g>
+    </svg>

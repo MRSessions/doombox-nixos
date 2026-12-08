@@ -1,0 +1,94 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "doombox-obs-volume",
+  "items": [
+    {
+      "key": "plate",
+      "type": "pixmap",
+      "rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "value": "layouts/soomfon-mixer.png"
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [
+        12,
+        6,
+        176,
+        25
+      ],
+      "font": {
+        "size": 19,
+        "weight": 700
+      },
+      "color": "#eea5fd",
+      "alignment": "left",
+      "zOrder": 1
+    },
+    {
+      "key": "icon",
+      "type": "pixmap",
+      "rect": [
+        10,
+        30,
+        49,
+        42
+      ],
+      "zOrder": 1
+    },
+    {
+      "key": "value",
+      "type": "text",
+      "rect": [
+        61,
+        29,
+        126,
+        43
+      ],
+      "font": {
+        "size": 31,
+        "weight": 750
+      },
+      "color": "#F1F7F8",
+      "alignment": "right",
+      "zOrder": 1
+    },
+    {
+      "key": "indicator",
+      "type": "bar",
+      "rect": [
+        13,
+        75,
+        174,
+        8
+      ],
+      "value": 0,
+      "subtype": 0,
+      "border_w": 0,
+      "bar_bg_c": "#523e56",
+      "bar_fill_c": "#75f1b7",
+      "zOrder": 1
+    },
+    {
+      "key": "meter",
+      "type": "bar",
+      "rect": [
+        13,
+        88,
+        174,
+        5
+      ],
+      "value": 0,
+      "subtype": 0,
+      "border_w": 0,
+      "bar_bg_c": "#382D3F",
+      "bar_fill_c": "0:#72edda,0.81:#72edda,0.82:#ffc06e,0.94:#ffc06e,0.95:#ff9695,1:#ff9695",
+      "zOrder": 1
+    }
+  ]
+}

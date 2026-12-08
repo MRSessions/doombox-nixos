@@ -1,0 +1,190 @@
+config_version = 20
+
+[bar.default]
+background_opacity = 0.4999999888241291
+capsule = true
+center = [ "clock", "control-center" ]
+concave_edge_corners = false
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "session"
+]
+margin_edge = 6
+margin_ends = "8%"
+radius = 80
+reserve_space = false
+scale = 1.5000000149011612
+smart_auto_hide = true
+thickness = 50
+
+    [bar.default.monitor.DP-2]
+    margin_ends = 750
+
+[dock]
+auto_hide = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@Virtual-1", "lockscreen-login-box@DP-5" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1720.0
+    cy = 1197.3333740234375
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 3440.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-5"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1720.0
+    cy = 1258.0
+    output = "DP-5"
+    placement_height = 1440.0
+    placement_width = 3440.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-5".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 640.0
+    cy = 618.0
+    output = "Virtual-1"
+    placement_height = 800.0
+    placement_width = 1280.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."noctalia/mpvpaper"]
+extract_last_frame = false
+video_directory = "/home/doomiestdoom/Pictures/Wallpapers"
+
+[plugins]
+enabled = [ "noctalia/mpvpaper" ]
+
+[shell.panel]
+border_width = 0.0
+launcher_placement = "attached"
+transparency_mode = "glass"
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "kcolorscheme" ]
+
+[wallpaper]
+directory = "/home/doomiestdoom/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/doomiestdoom/Pictures/Wallpapers/pixel_sakura_dark.png"
+
+    [wallpaper.last]
+    path = "/home/doomiestdoom/Pictures/Wallpapers/pixel_sakura_dark.png"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/doomiestdoom/Pictures/Wallpapers/pixel_sakura_dark.png"
+
+    [wallpaper.monitors.Virtual-1]
+    path = "/home/doomiestdoom/Pictures/Wallpapers/pixel_sakura_dark.png"
+
+[widget.battery]
+enabled = false
+
+[widget.bluetooth]
+enabled = false
+
+[widget.brightness]
+enabled = false
+
+[widget.clipboard]
+enabled = false
+
+[widget.control-center]
+enabled = false
+
+[widget.network]
+enabled = false
+
+[widget.notifications]
+enabled = false
+
+[widget.volume]
+enabled = false

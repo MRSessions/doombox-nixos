@@ -1,0 +1,14 @@
+#!/run/current-system/sw/bin/bash
+# Bring the existing M21 mirror forward before asking its launcher to open it.
+set -u
+desktop=${XDG_CURRENT_DESKTOP:-}
+case ":${desktop,,}:" in
+    *:niri:*)
+        window_id=$(/run/current-system/sw/bin/niri msg -j windows | /run/current-system/sw/bin/jq -er \
+            'first(.[] | select(.app_id == "scrcpy" and .title == "FiiO M21") | .id)') || window_id=
+        if [[ $window_id =~ ^[0-9]+$ ]]; then
+            /run/current-system/sw/bin/niri msg action focus-window --id "$window_id" && exit 0
+        fi
+        ;;
+esac
+exec /run/current-system/sw/bin/gtk-launch scrcpy

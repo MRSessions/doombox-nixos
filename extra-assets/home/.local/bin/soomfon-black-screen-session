@@ -1,0 +1,12 @@
+#!/run/current-system/sw/bin/bash
+set -euo pipefail
+desktop=${XDG_CURRENT_DESKTOP:-}
+case ":${desktop,,}:" in
+    *:niri:*)
+        output=$(/run/current-system/sw/bin/niri msg --json focused-output | /run/current-system/sw/bin/jq -er '[.name,.logical.transform] | @tsv')
+        IFS=$'\t' read -r connector transform <<<"$output"
+        exec /run/current-system/sw/bin/systemd-run --user --quiet --collect --service-type=exec \
+            "$HOME/.local/bin/soomfon-black-screen-niri" "$connector" "$transform"
+        ;;
+    *) exec "$HOME/.local/bin/soomfon-black-screen" ;;
+esac

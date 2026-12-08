@@ -1,0 +1,3 @@
+[shell]
+# Mango is not a full desktop session, so let Noctalia provide its auth dialog.
+polkit_agent = true

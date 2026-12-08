@@ -1,0 +1,14 @@
+#!/bin/sh
+
+windows=$(niri msg --json windows) || exit 1
+window_id=$(printf '%s\n' "$windows" | jq -r '
+    [.[] | select(.app_id == "helium")]
+    | max_by([.focus_timestamp.secs // 0, .focus_timestamp.nanos // 0, .id])
+    | .id // empty
+') || exit 1
+
+if [ -n "$window_id" ] && niri msg action focus-window --id "$window_id"; then
+    exit 0
+fi
+
+exec helium --restore-last-session

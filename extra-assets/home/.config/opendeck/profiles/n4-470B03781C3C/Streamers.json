@@ -1,0 +1,818 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "lumosnox88"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "ryyely"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "meneerdank"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.3.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "thirdwilled"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.4.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "bigang210"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.5.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": false,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "squirellmaster"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-streamer.svg",
+        "name": "Favorite Streamer (Live Status)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays streamer avatar (Grayscale = Offline, Color = Live + 100% Optional Badges)",
+        "uuid": "xyz.enfalion.twitchviewer.streamer",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "chat",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": false,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "theprimeagen"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Default",
+        "clockwise": "Default",
+        "device": "n4-470B03781C3C",
+        "profile": "Default"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-home.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Home",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-autoslot.svg",
+        "name": "Dynamic Live Slot (Auto-Rotate)",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Displays currently live followed channels with automatic rotation",
+        "uuid": "xyz.enfalion.twitchviewer.autoslot",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "autoIndex": 0,
+        "autoRotate": true,
+        "channels": "",
+        "customCmd": "",
+        "grayscaleOffline": true,
+        "longPress": "next_live",
+        "message": "",
+        "shortPress": "browser",
+        "showGame": true,
+        "showLiveBorder": true,
+        "showName": true,
+        "showViewers": true,
+        "streamerLogin": "theprimeagen"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/action-page.svg",
+        "name": "Dynamic Live Switcher",
+        "plugin": "xyz.enfalion.twitchviewer.sdPlugin",
+        "property_inspector": "plugins/xyz.enfalion.twitchviewer.sdPlugin/ui/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/xyz.enfalion.twitchviewer.sdPlugin/assets/default-key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Shows total live count & cycles all Dynamic Live Slots on press",
+        "uuid": "xyz.enfalion.twitchviewer.autopage",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.9.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "0.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": [
+    null,
+    null,
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "layout": "layouts/soomfon-home.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Return to Home",
+            "rotate": "Return to Home",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.3.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101d2b",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-knob-home.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Home",
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+#!/etc/doombox-streaming/python
+"""Launch the FiiO's configured scrcpy once per authorized USB connection."""
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+
+def read_exact(stream, size):
+    chunks = bytearray()
+    while len(chunks) < size:
+        chunk = stream.read(size - len(chunks))
+        if not chunk:
+            raise EOFError("ADB device tracker closed its output")
+        chunks.extend(chunk)
+    return bytes(chunks)
+
+
+def read_frame(stream):
+    """ADB tracking stdout retains its four-hex-byte length framing."""
+    header = read_exact(stream, 4)
+    if any(byte not in b"0123456789abcdefABCDEF" for byte in header):
+        raise ValueError("Invalid ADB device-list frame length")
+    return read_exact(stream, int(header, 16)).decode("utf-8", errors="replace")
+
+
+class Connections:
+    def __init__(self):
+        self.attempted = set()
+
+    def update(self, payload):
+        present, ready = set(), set()
+        for line in payload.splitlines():
+            fields = line.split()
+            if len(fields) < 2:
+                continue
+            attrs = dict(field.split(":", 1) for field in fields[2:] if ":" in field)
+            transport = attrs.get("transport_id", "")
+            if not transport.isdecimal() or int(transport) <= 0:
+                continue
+            transport = int(transport)
+            present.add(transport)
+            if fields[1] == "device" and attrs.get("usb") and attrs.get("model") == "FiiO_M21":
+                ready.add(transport)
+        # An offline/unauthorized state alone does not undo an earlier launch.
+        self.attempted.intersection_update(present)
+        new = sorted(ready - self.attempted)
+        self.attempted.update(new)
+        return new
+
+
+def reap(child, transport):
+    status = child.wait()
+    print(f"FiiO launcher for transport {transport} exited with status {status}.", flush=True)
+
+
+def launch(transport):
+    # Give the preceding scrcpy connection time to exit after a quick replug.
+    time.sleep(0.5)
+    env = os.environ.copy()
+    env["FIIO_ADB_TRANSPORT_ID"] = str(transport)
+    launcher = Path.home() / ".local/bin/scrcpy-obs"
+    print(f"FiiO USB connected, transport {transport}: requesting scrcpy launch.", flush=True)
+    child = subprocess.Popen([str(launcher)], env=env, stdin=subprocess.DEVNULL)
+    threading.Thread(target=reap, args=(child, transport), daemon=True).start()
+
+
+def main():
+    tracker = None
+    try:
+        tracker = subprocess.Popen(
+            ["/run/current-system/sw/bin/adb", "track-devices", "-l"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        )
+        connections = Connections()
+        print("Watching for an authorized FiiO M21 USB connection.", flush=True)
+        while True:
+            for transport in connections.update(read_frame(tracker.stdout)):
+                launch(transport)
+    except (EOFError, ValueError, OSError) as error:
+        print(f"FiiO USB watcher stopped: {error}", file=sys.stderr, flush=True)
+        return 1
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        if tracker is not None:
+            if tracker.poll() is None:
+                tracker.terminate()
+            try:
+                tracker.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                tracker.kill()
+                tracker.wait()
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda signum, frame: sys.exit(0))
+    sys.exit(main())

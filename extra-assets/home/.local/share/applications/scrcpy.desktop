@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=scrcpy
+GenericName=FiiO USB display and OBS music
+Comment=Mirror the FiiO over USB with separate OBS music audio
+Exec=/home/doomiestdoom/.local/bin/scrcpy-obs
+Icon=scrcpy
+Terminal=false
+Type=Application
+Categories=Utility;AudioVideo;RemoteAccess;
+Keywords=adb;android;screen;mirroring;fiio;obs;
+StartupNotify=false

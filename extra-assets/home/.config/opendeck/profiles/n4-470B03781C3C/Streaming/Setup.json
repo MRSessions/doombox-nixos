@@ -1,0 +1,923 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/home/doomiestdoom/.local/bin/soomfon-fiio-mirror"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-fiio.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "FiiO mirror",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/home/doomiestdoom/.local/bin/fiio-media previous"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-previous.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Previous",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-play.png",
+        "name": "FiiO Play / Pause",
+        "plugin": "local.doombox.fiio-now-playing.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#101820",
+            "colour": "#F0F6F6",
+            "family": "Noto Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-play.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#00000000",
+            "stroke_size": 7,
+            "style": "Bold",
+            "text": "Play",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#101820",
+            "colour": "#F0F6F6",
+            "family": "Noto Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-pause.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#00000000",
+            "stroke_size": 7,
+            "style": "Bold",
+            "text": "Pause",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#101820",
+            "colour": "#F0F6F6",
+            "family": "Noto Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-unknown.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#00000000",
+            "stroke_size": 7,
+            "style": "Bold",
+            "text": "Play / pause",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#101820",
+            "colour": "#F0F6F6",
+            "family": "Noto Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-offline.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#00000000",
+            "stroke_size": 7,
+            "style": "Bold",
+            "text": "FiiO offline",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Toggle playback on the USB FiiO M21. The key shows the action available for the selected Android player.",
+        "uuid": "local.doombox.fiio-now-playing.playpause",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-play.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Play",
+          "text_override": null,
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-pause.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Pause",
+          "text_override": null,
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-unknown.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "Play / pause",
+          "text_override": null,
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/transport-offline.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "FiiO offline",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.3.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/home/doomiestdoom/.local/bin/fiio-media next"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-next.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Next",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/eye.svg",
+        "name": "Source Visibility",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/visibility.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/visibility-on.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Show or hide a source in a scene.",
+        "uuid": "de.felitendo.obs-tools.sourcevisibility",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.4.0",
+      "current_state": 1,
+      "settings": {
+        "double": "none",
+        "hold": "none",
+        "mode": "toggle",
+        "scene": "Desktop",
+        "showName": false,
+        "source": "FiiO Vinyl Now Playing"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/visibility.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Vinyl",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/visibility-on.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Vinyl",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/de.felitendo.obs-tools.sdPlugin/images/actions/mute.svg",
+        "name": "Source Mute Toggle",
+        "plugin": "de.felitendo.obs-tools.sdPlugin",
+        "property_inspector": "plugins/de.felitendo.obs-tools.sdPlugin/pi/index.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/unmuted.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          },
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/muted.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 11,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Mute or unmute an audio source.",
+        "uuid": "de.felitendo.obs-tools.mutetoggle",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.5.0",
+      "current_state": 0,
+      "settings": {
+        "double": "none",
+        "hold": "none",
+        "input": "Mic/Aux",
+        "mode": "toggle",
+        "showName": false
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/unmuted.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Bold",
+          "text": "",
+          "text_override": "OBS mic",
+          "underline": false
+        },
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/de.felitendo.obs-tools.sdPlugin/images/keys/muted.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Bold",
+          "text": "",
+          "text_override": "OBS mic",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/run/current-system/sw/bin/gtk-launch com.github.wwmm.easyeffects"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-audio.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 11,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "EasyEffects",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+        "name": "Run Command",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run a command",
+        "uuid": "com.amansprojects.starterpack.runcommand",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {
+        "down": "/run/current-system/sw/bin/gtk-launch org.pulseaudio.pavucontrol"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+          "image_override": "0-console-audio.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 13,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Mixer",
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.9.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Streaming",
+        "clockwise": "Streaming",
+        "device": "n4-470B03781C3C",
+        "profile": "Streaming"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101820",
+          "colour": "#F0F6F6",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-console-back.png",
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#00000000",
+          "stroke_size": 7,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Streaming",
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": [
+    null,
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+          "layout": "layouts/now-playing.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Set OBS volume to -30 dB",
+            "rotate": "Adjust OBS volume by 1 dB per tick",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+        "name": "FiiO Now Playing & OBS Volume",
+        "plugin": "local.doombox.fiio-now-playing.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Show the current FiiO track and adjust the Music (FiiO USB) input in OBS.",
+        "uuid": "local.doombox.fiio-now-playing.display",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.2.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#102320",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/local.doombox.fiio-now-playing.sdPlugin/icons/music.svg",
+          "image_override": "0-knob-fiio.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "FiiO",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": {
+          "background": "",
+          "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "layout": "layouts/soomfon-back.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Return to Streaming",
+            "rotate": "Return to Streaming",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.3.0",
+      "current_state": 0,
+      "settings": {
+        "anticlockwise": "Streaming",
+        "clockwise": "Streaming",
+        "device": "n4-470B03781C3C",
+        "profile": "Streaming"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#101d2b",
+          "colour": "#EDF7F9",
+          "family": "Noto Sans",
+          "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+          "image_override": "0-knob-back.png",
+          "image_scale": 75,
+          "name": "",
+          "show": true,
+          "size": 9,
+          "stroke_colour": "#00000000",
+          "stroke_size": 17,
+          "style": "Bold",
+          "text": "",
+          "text_override": "Streaming",
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

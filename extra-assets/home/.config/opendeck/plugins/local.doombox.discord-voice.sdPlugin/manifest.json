@@ -1,0 +1,38 @@
+{
+  "Author": "Local",
+  "Name": "Discord Voice",
+  "Description": "Discord microphone and headphone toggles with live status.",
+  "Version": "1.0.0",
+  "Category": "Discord Voice",
+  "Icon": "icons/mute-0",
+  "CodePathLin": "plugin.py",
+  "OS": [{"Platform": "linux"}],
+  "Actions": [
+    {
+      "UUID": "local.doombox.discord-voice.mute",
+      "Name": "Discord Toggle Mute",
+      "Icon": "icons/mute-0",
+      "Tooltip": "Toggle your Discord microphone and show its current state.",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [
+        {"Image": "icons/mute-0", "Title": "Unmuted", "TitleAlignment": "bottom", "FontSize": 10},
+        {"Image": "icons/mute-1", "Title": "Muted", "TitleAlignment": "bottom", "FontSize": 10},
+        {"Image": "icons/mute-unavailable", "Title": "Unavailable", "TitleAlignment": "bottom", "FontSize": 10}
+      ]
+    },
+    {
+      "UUID": "local.doombox.discord-voice.deafen",
+      "Name": "Discord Toggle Deafen",
+      "Icon": "icons/deafen-0",
+      "Tooltip": "Toggle Discord deafen and show its current state.",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [
+        {"Image": "icons/deafen-0", "Title": "Undeafened", "TitleAlignment": "bottom", "FontSize": 10},
+        {"Image": "icons/deafen-1", "Title": "Deafened", "TitleAlignment": "bottom", "FontSize": 10},
+        {"Image": "icons/deafen-unavailable", "Title": "Unavailable", "TitleAlignment": "bottom", "FontSize": 10}
+      ]
+    }
+  ]
+}

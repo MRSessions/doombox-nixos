@@ -1,0 +1,4 @@
+layer-rule {
+    match namespace="^local[.]twitch-chat-popup$"
+    block-out-from "screen-capture" kind="hide"
+}

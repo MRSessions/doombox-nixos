@@ -1,0 +1,20 @@
+# Nix build links
+/result
+/result-*
+
+# Per-user credentials and session state
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+**/.config/gh/
+**/.ssh/
+**/.gnupg/
+**/keyrings/
+**/.local/state/noctalia/clipboard/
+**/.config/obs-studio/plugin_config/obs-websocket/
+
+# Keep the optional terminal system summary out of future home snapshots.
+**/.config/fastfetch/
+**/fish/functions/fastfetch.fish

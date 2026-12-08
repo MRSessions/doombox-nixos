@@ -1,0 +1,75 @@
+{
+  "Author": "Local",
+  "Name": "FiiO Now Playing",
+  "Description": "FiiO M21 playback controls, now playing, and OBS mixer level.",
+  "Version": "1.2.0",
+  "Category": "FiiO",
+  "Icon": "icons/music",
+  "CodePathLin": "plugin.py",
+  "OS": [
+    {
+      "Platform": "linux"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "local.doombox.fiio-now-playing.display",
+      "Name": "FiiO Now Playing & OBS Volume",
+      "Icon": "icons/music",
+      "Tooltip": "Show the current FiiO track and adjust the Music (FiiO USB) input in OBS.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/music"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/now-playing.json",
+        "Icon": "icons/music",
+        "TriggerDescription": {
+          "Rotate": "Adjust OBS volume by 1 dB per tick",
+          "Push": "Set OBS volume to -30 dB"
+        }
+      }
+    },
+    {
+      "UUID": "local.doombox.fiio-now-playing.playpause",
+      "Name": "FiiO Play / Pause",
+      "Icon": "icons/transport-play",
+      "Tooltip": "Toggle playback on the USB FiiO M21. The key shows the action available for the selected Android player.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "icons/transport-play",
+          "Title": "Play",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        },
+        {
+          "Image": "icons/transport-pause",
+          "Title": "Pause",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        },
+        {
+          "Image": "icons/transport-unknown",
+          "Title": "Play / pause",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        },
+        {
+          "Image": "icons/transport-offline",
+          "Title": "FiiO offline",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    }
+  ]
+}

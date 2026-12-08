@@ -1,0 +1,144 @@
+#!/etc/doombox-streaming/python
+"""Toggle the Black Screen window in the current KDE session."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+from evdev import AbsInfo, UInput, ecodes
+
+
+KWIN = "org.kde.KWin"
+URL = "https://blackscreen.app/"
+APP_PREFIX = "chrome-blackscreen.app__-"
+MATCH = re.compile(r'"0_(\{[a-f0-9-]{36}\})", "Black Screen"')
+
+
+def dbus(path, method, *args, literal=False):
+    command = ["/run/current-system/sw/bin/qdbus6"]
+    if literal:
+        command.append("--literal")
+    return subprocess.run(
+        [*command, KWIN, path, method, *args],
+        check=True, capture_output=True, text=True, timeout=3,
+    ).stdout.strip()
+
+
+def window_info(window_id):
+    result = dbus("/KWin", "org.kde.KWin.getWindowInfo", window_id)
+    return dict(line.split(": ", 1) for line in result.splitlines() if ": " in line)
+
+
+def black_screen_window():
+    result = dbus("/WindowsRunner", "org.kde.krunner1.Match", "Black Screen", literal=True)
+    for window_id in MATCH.findall(result):
+        window = window_info(window_id)
+        if window.get("resourceClass", "").startswith(APP_PREFIX):
+            return window
+    return None
+
+
+def launch():
+    subprocess.run(
+        ["/run/current-system/sw/bin/systemd-run", "--user", "--collect", "--quiet", "--service-type=exec",
+         "/run/current-system/sw/bin/helium", f"--app={URL}"],
+        check=True, timeout=5,
+    )
+    deadline = time.monotonic() + 12
+    while time.monotonic() < deadline:
+        if window := black_screen_window():
+            return window
+        time.sleep(0.25)
+    raise RuntimeError("Helium did not open the Black Screen page.")
+
+
+def update_window(window, *, close=False):
+    window_id = window["uuid"]
+    expected_class = window["resourceClass"]
+    operation = "target.closeWindow();" if close else """
+        target.minimized = false;
+        if (target.fullScreenable) target.fullScreen = true;
+        workspace.activeWindow = target;
+    """
+    script = f"""
+const target = workspace.windowList().find(w => String(w.internalId) === {json.dumps(window_id)}
+    && String(w.resourceClass) === {json.dumps(expected_class)});
+if (target) {{ {operation} }}
+"""
+    name = f"soomfon-black-screen-{os.getpid()}"
+    with tempfile.TemporaryDirectory(prefix="soomfon-black-screen-") as work:
+        path = Path(work) / "fullscreen.js"
+        path.write_text(script)
+        script_id = int(dbus("/Scripting", "org.kde.kwin.Scripting.loadScript", str(path), name))
+        if script_id < 0:
+            raise RuntimeError("KWin did not load the fullscreen action.")
+        try:
+            dbus(f"/Scripting/Script{script_id}", "org.kde.kwin.Script.run")
+            deadline = time.monotonic() + 3
+            while time.monotonic() < deadline:
+                current = window_info(window_id)
+                if close and not current:
+                    return None
+                if not close and current.get("fullscreen") == "true" and current.get("minimized") == "false":
+                    return current
+                time.sleep(0.1)
+            raise RuntimeError("KWin did not change the Black Screen window state.")
+        finally:
+            dbus("/Scripting", "org.kde.kwin.Scripting.unloadScript", name)
+
+
+def move_pointer(x, y):
+    displays = json.loads(subprocess.check_output(["/run/current-system/sw/bin/kscreen-doctor", "-j"], text=True, timeout=3))
+    outputs = [output for output in displays["outputs"] if output["enabled"] and output["connected"]]
+    origin_x = min(output["pos"]["x"] for output in outputs)
+    origin_y = min(output["pos"]["y"] for output in outputs)
+    dimensions = displays["screen"]["currentSize"]
+    limit = 65535
+    position = [round((x - origin_x) * limit / dimensions["width"]), round((y - origin_y) * limit / dimensions["height"])]
+    axes = [ecodes.ABS_X, ecodes.ABS_Y]
+    capabilities = {
+        ecodes.EV_KEY: [ecodes.BTN_LEFT],
+        ecodes.EV_ABS: [(axis, AbsInfo(0, 0, limit, 0, 0, 50)) for axis in axes],
+    }
+    with UInput(capabilities, name="SOOMFON Black Screen Pointer", bustype=ecodes.BUS_USB) as pointer:
+        event_name = Path(pointer.device.path).name
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            devices = dbus("/org/kde/KWin/InputDevice", "org.kde.KWin.InputDeviceManager.ListPointers").splitlines()
+            if event_name in devices:
+                break
+            time.sleep(0.05)
+        else:
+            raise RuntimeError("KWin did not detect the pointer device.")
+
+        for axis, value in zip(axes, position, strict=True):
+            pointer.write(ecodes.EV_ABS, axis, max(0, min(limit, value)))
+        pointer.syn()
+        time.sleep(0.1)  # Let KWin consume the motion before removing the device.
+
+
+def main():
+    runtime = Path(os.environ["XDG_RUNTIME_DIR"])
+    with (runtime / "soomfon-black-screen.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        window = black_screen_window()
+        close = bool(window and window["fullscreen"] == "true" and window["minimized"] == "false")
+        fullscreen = update_window(window or launch(), close=close)
+        if fullscreen:
+            move_pointer(float(fullscreen["x"]) + float(fullscreen["width"]) - 1,
+                         float(fullscreen["y"]) + float(fullscreen["height"]) - 1)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (subprocess.SubprocessError, OSError, RuntimeError, KeyError, ValueError) as error:
+        sys.exit(f"Black Screen: {error}")

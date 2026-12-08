@@ -1,0 +1,573 @@
+diff --git a/niri-config/src/binds.rs b/niri-config/src/binds.rs
+index a172ec5..3046a2f 100644
+--- a/niri-config/src/binds.rs
++++ b/niri-config/src/binds.rs
+@@ -531,6 +531,7 @@ pub enum Action {
+     ToggleWindowRuleOpacity,
+     #[knuffel(skip)]
+     ToggleWindowRuleOpacityById(u64),
++    ToggleWindowScreencastVisibility,
+     SetDynamicCastWindow,
+     #[knuffel(skip)]
+     SetDynamicCastWindowById(u64),
+@@ -928,6 +929,9 @@ impl From<niri_ipc::Action> for Action {
+             niri_ipc::Action::ToggleWindowRuleOpacity { id: Some(id) } => {
+                 Self::ToggleWindowRuleOpacityById(id)
+             }
++            niri_ipc::Action::ToggleWindowScreencastVisibility {} => {
++                Self::ToggleWindowScreencastVisibility
++            }
+             niri_ipc::Action::SetDynamicCastWindow { id: None } => Self::SetDynamicCastWindow,
+             niri_ipc::Action::SetDynamicCastWindow { id: Some(id) } => {
+                 Self::SetDynamicCastWindowById(id)
+diff --git a/niri-ipc/src/lib.rs b/niri-ipc/src/lib.rs
+index aaa788f..4f3deac 100644
+--- a/niri-ipc/src/lib.rs
++++ b/niri-ipc/src/lib.rs
+@@ -1124,6 +1124,8 @@ pub enum Action {
+         #[cfg_attr(feature = "clap", arg(long))]
+         id: Option<u64>,
+     },
++    /// Toggle the focused window's visibility in screencasts.
++    ToggleWindowScreencastVisibility {},
+     /// Set the dynamic cast target to a window.
+     #[cfg_attr(
+         feature = "clap",
+diff --git a/src/input/mod.rs b/src/input/mod.rs
+index 34ed8a0..dc16406 100644
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -2591,6 +2591,19 @@ impl State {
+                     }
+                 }
+             }
++            Action::ToggleWindowScreencastVisibility => {
++                let window = self
++                    .niri
++                    .layout
++                    .active_workspace_mut()
++                    .and_then(|ws| ws.active_window_mut())
++                    .filter(|window| window.is_focused());
++                if let Some(window) = window {
++                    let hidden = window.toggle_screencast_visibility();
++                    self.niri.show_screencast_status(hidden);
++                    self.niri.queue_redraw_all();
++                }
++            }
+             Action::SetDynamicCastWindow => {
+                 let id = self
+                     .niri
+diff --git a/src/niri.rs b/src/niri.rs
+index 1412924..2782bbc 100644
+--- a/src/niri.rs
++++ b/src/niri.rs
+@@ -185,6 +185,7 @@ use crate::ui::exit_confirm_dialog::{ExitConfirmDialog, ExitConfirmDialogRenderE
+ use crate::ui::hotkey_overlay::HotkeyOverlay;
+ use crate::ui::mru::{MruCloseRequest, WindowMruUi, WindowMruUiRenderElement};
+ use crate::ui::screen_transition::{self, ScreenTransition};
++use crate::ui::screencast_status::ScreencastStatus;
+ use crate::ui::screenshot_ui::{OutputScreenshot, ScreenshotUi, ScreenshotUiRenderElement};
+ use crate::utils::scale::{closest_representable_scale, guess_monitor_scale};
+ use crate::utils::spawning::{CHILD_DISPLAY, CHILD_ENV};
+@@ -453,6 +454,7 @@ pub struct Niri {
+ 
+     pub screenshot_ui: ScreenshotUi,
+     pub config_error_notification: ConfigErrorNotification,
++    screencast_status: ScreencastStatus,
+     pub hotkey_overlay: HotkeyOverlay,
+     pub exit_confirm_dialog: ExitConfirmDialog,
+     #[cfg(feature = "dbus")]
+@@ -3032,6 +3034,7 @@ impl Niri {
+ 
+             screenshot_ui,
+             config_error_notification,
++            screencast_status: ScreencastStatus::default(),
+             hotkey_overlay,
+             exit_confirm_dialog,
+             #[cfg(feature = "dbus")]
+@@ -4182,6 +4185,25 @@ impl Niri {
+         state.lock_surface.as_ref().map(|s| s.wl_surface()).cloned()
+     }
+ 
++    pub fn show_screencast_status(&mut self, hidden: bool) {
++        let Some(output) = self.layout.active_output().cloned() else {
++            return;
++        };
++        let timer = Timer::from_duration(Duration::from_millis(1600));
++        let token = self
++            .event_loop
++            .insert_source(timer, |_, _, state| {
++                state.niri.screencast_status.clear();
++                state.niri.queue_redraw_all();
++                TimeoutAction::Drop
++            })
++            .unwrap();
++
++        if let Some(previous) = self.screencast_status.show(output, hidden, token) {
++            self.event_loop.remove(previous);
++        }
++    }
++
+     /// Schedules an immediate redraw on all outputs if one is not already scheduled.
+     pub fn queue_redraw_all(&mut self) {
+         for state in self.output_state.values_mut() {
+@@ -4804,6 +4826,12 @@ impl Niri {
+         self.exit_confirm_dialog
+             .render(ctx.renderer, output, &mut |elem| push(elem.into()));
+ 
++        if ctx.target == RenderTarget::Output && !self.is_locked() {
++            if let Some(element) = self.screencast_status.render(ctx.renderer, output) {
++                push(element.into());
++            }
++        }
++
+         // Next, the config error notification too.
+         if let Some(element) = self.config_error_notification.render(ctx.renderer, output) {
+             push(element.into());
+diff --git a/src/tests/binds.rs b/src/tests/binds.rs
+index 0bd595b..013804f 100644
+--- a/src/tests/binds.rs
++++ b/src/tests/binds.rs
+@@ -128,7 +128,7 @@ fn set_up(config: &str) -> (Fixture, ClientId, WlSurface) {
+     (f, id, surface)
+ }
+ 
+-fn run_f(f: &mut Fixture, id: ClientId, surface: &WlSurface, input: &str) -> String {
++pub(super) fn run_f(f: &mut Fixture, id: ClientId, surface: &WlSurface, input: &str) -> String {
+     let state = f.niri_state();
+     let keyboard = state.niri.seat.get_keyboard().unwrap();
+     let ops = keyboard.with_xkb_state(state, |xkb| {
+diff --git a/src/tests/mod.rs b/src/tests/mod.rs
+index ad66c82..c8c6f6b 100644
+--- a/src/tests/mod.rs
++++ b/src/tests/mod.rs
+@@ -11,6 +11,7 @@ mod floating;
+ mod fullscreen;
+ mod layer_shell;
+ mod remove_output;
++mod screencast_visibility;
+ mod transactions;
+ mod virtual_pointer;
+ mod window_opening;
+diff --git a/src/tests/screencast_visibility.rs b/src/tests/screencast_visibility.rs
+new file mode 100644
+index 0000000..6ce1696
+--- /dev/null
++++ b/src/tests/screencast_visibility.rs
+@@ -0,0 +1,187 @@
++use std::thread;
++use std::time::Duration;
++
++use niri_config::Config;
++use smithay::backend::allocator::Fourcc;
++use smithay::reexports::wayland_server::Resource;
++use smithay::utils::Scale;
++use wayland_client::protocol::wl_surface::WlSurface;
++use wayland_client::Proxy;
++
++use crate::render_helpers::{render_to_vec, RenderCtx, RenderTarget};
++
++use super::binds::run_f;
++use super::client::ClientId;
++use super::fixture::Fixture;
++
++fn open_window(
++    fixture: &mut Fixture,
++    client: ClientId,
++    app_id: &str,
++    color: [u32; 3],
++) -> WlSurface {
++    let window = fixture.client(client).create_window();
++    let surface = window.surface.clone();
++    window.xdg_toplevel.set_app_id(app_id.to_owned());
++    window.set_title("Same title");
++    window.commit();
++    fixture.roundtrip(client);
++
++    let window = fixture.client(client).window(&surface);
++    let [red, green, blue] = color;
++    let buffer = window
++        .spbm
++        .create_u32_rgba_buffer(red, green, blue, u32::MAX, &window.qh, ());
++    window.set_size(100, 100);
++    window.surface.attach(Some(&buffer), 0, 0);
++    window.ack_last_and_commit();
++    fixture.double_roundtrip(client);
++    surface
++}
++
++fn frame(fixture: &mut Fixture, target: RenderTarget) -> Vec<u8> {
++    let output = fixture.niri_output(1);
++    let state = fixture.niri_state();
++    state.niri.update_render_elements(Some(&output));
++    state
++        .backend
++        .with_primary_renderer(|renderer| {
++            let ctx = RenderCtx {
++                renderer,
++                target,
++                xray: None,
++            };
++            let elements = state.niri.render_to_vec(ctx, &output, false);
++            render_to_vec(
++                renderer,
++                output.current_mode().unwrap().size,
++                Scale::from(1.),
++                output.current_transform(),
++                Fourcc::Abgr8888,
++                elements.iter().rev(),
++            )
++            .unwrap()
++        })
++        .unwrap()
++}
++
++fn assert_colors(frame: &[u8], expected: [bool; 3]) {
++    let colors = [[255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255]];
++    let observed = colors.map(|color| frame.chunks_exact(4).any(|pixel| pixel == color));
++    assert_eq!(observed, expected, "red, green, and blue window visibility");
++}
++
++fn assert_status(frame: &[u8], expected: [bool; 2]) {
++    let borders: [[u8; 3]; 2] = [[128, 255, 128], [255, 191, 89]];
++    let observed = borders.map(|border| {
++        frame.chunks_exact(4).any(|pixel| {
++            pixel[..3]
++                .iter()
++                .zip(border)
++                .all(|(channel, target)| channel.abs_diff(target) <= 1)
++        })
++    });
++    assert_eq!(observed, expected, "hidden and visible banner colors");
++}
++
++fn focus(fixture: &mut Fixture, client: ClientId, surface: &WlSurface) {
++    let window = fixture
++        .niri()
++        .layout
++        .windows()
++        .map(|(_, window)| window)
++        .find(|window| {
++            window.toplevel().wl_surface().id().protocol_id() == surface.id().protocol_id()
++        })
++        .unwrap()
++        .window
++        .clone();
++    fixture.niri_state().focus_window(&window);
++    fixture.double_roundtrip(client);
++}
++
++#[test]
++fn shortcut_toggles_only_one_window_in_a_full_output_cast() {
++    let config = Config::parse_mem(
++        r#"
++        animations { off; }
++        layout {
++            default-column-width { fixed 120; }
++            focus-ring { off; }
++        }
++        window-rule {
++            match app-id="^protected$"
++            block-out-from "screen-capture" kind="hide"
++        }
++        binds {
++            Super+Alt+H repeat=false { toggle-window-screencast-visibility; }
++        }
++    "#,
++    )
++    .unwrap();
++    let mut fixture = Fixture::with_config(config);
++    fixture.add_output(1, (800, 450));
++    fixture
++        .niri_state()
++        .backend
++        .headless()
++        .add_renderer()
++        .unwrap();
++
++    let client = fixture.add_client();
++    let red = open_window(&mut fixture, client, "shared-app-id", [u32::MAX, 0, 0]);
++    let green = open_window(&mut fixture, client, "shared-app-id", [0, u32::MAX, 0]);
++    let blue = open_window(&mut fixture, client, "protected", [0, 0, u32::MAX]);
++    let shortcut = "+LWIN +LALT +AC06 -AC06 -LALT -LWIN";
++
++    assert_colors(
++        &frame(&mut fixture, RenderTarget::Screencast),
++        [true, true, false],
++    );
++
++    focus(&mut fixture, client, &red);
++    run_f(&mut fixture, client, &red, shortcut);
++    let cast = frame(&mut fixture, RenderTarget::Screencast);
++    let output = frame(&mut fixture, RenderTarget::Output);
++    let screenshot = frame(&mut fixture, RenderTarget::ScreenCapture);
++    assert_colors(&cast, [false, true, false]);
++    assert_colors(&output, [true, true, true]);
++    assert_colors(&screenshot, [true, true, false]);
++    assert_status(&output, [true, false]);
++    assert_status(&cast, [false, false]);
++    assert_status(&screenshot, [false, false]);
++
++    fixture
++        .client(client)
++        .window(&red)
++        .set_title("Updated title");
++    focus(&mut fixture, client, &green);
++    assert_colors(
++        &frame(&mut fixture, RenderTarget::Screencast),
++        [false, true, false],
++    );
++    run_f(&mut fixture, client, &green, shortcut);
++    assert_colors(
++        &frame(&mut fixture, RenderTarget::Screencast),
++        [false, false, false],
++    );
++
++    focus(&mut fixture, client, &red);
++    run_f(&mut fixture, client, &red, shortcut);
++    let cast = frame(&mut fixture, RenderTarget::Screencast);
++    assert_colors(&cast, [true, false, false]);
++    assert_status(&cast, [false, false]);
++    assert_status(&frame(&mut fixture, RenderTarget::Output), [false, true]);
++
++    focus(&mut fixture, client, &blue);
++    run_f(&mut fixture, client, &blue, shortcut);
++    assert_colors(
++        &frame(&mut fixture, RenderTarget::Screencast),
++        [true, false, false],
++    );
++    assert_status(&frame(&mut fixture, RenderTarget::Output), [true, false]);
++
++    thread::sleep(Duration::from_millis(1700));
++    fixture.double_roundtrip(client);
++    assert_status(&frame(&mut fixture, RenderTarget::Output), [false, false]);
++}
+diff --git a/src/ui/config_error_notification.rs b/src/ui/config_error_notification.rs
+index 7bd3d14..a2bfaa3 100644
+--- a/src/ui/config_error_notification.rs
++++ b/src/ui/config_error_notification.rs
+@@ -181,8 +181,6 @@ fn render(
+ ) -> anyhow::Result<TextureBuffer<GlesTexture>> {
+     let _span = tracy_client::span!("config_error_notification::render");
+ 
+-    let padding: i32 = to_physical_precise_round(scale, PADDING);
+-
+     let mut text = error_text(true);
+     let mut border_color = (1., 0.3, 0.3);
+     if let Some(path) = created_path {
+@@ -193,6 +191,16 @@ fn render(
+         border_color = (0.5, 1., 0.5);
+     };
+ 
++    render_message(renderer, scale, &text, border_color)
++}
++
++pub(super) fn render_message(
++    renderer: &mut GlesRenderer,
++    scale: f64,
++    text: &str,
++    border_color: (f64, f64, f64),
++) -> anyhow::Result<TextureBuffer<GlesTexture>> {
++    let padding: i32 = to_physical_precise_round(scale, PADDING);
+     let mut font = FontDescription::from_string(FONT);
+     font.set_absolute_size(to_physical_precise_round(scale, font.size()));
+ 
+@@ -201,7 +209,7 @@ fn render(
+     let layout = pangocairo::functions::create_layout(&cr);
+     layout.context().set_round_glyph_positions(false);
+     layout.set_font_description(Some(&font));
+-    layout.set_markup(&text);
++    layout.set_markup(text);
+ 
+     let (mut width, mut height) = layout.pixel_size();
+     width += padding * 2;
+@@ -216,7 +224,7 @@ fn render(
+     let layout = pangocairo::functions::create_layout(&cr);
+     layout.context().set_round_glyph_positions(false);
+     layout.set_font_description(Some(&font));
+-    layout.set_markup(&text);
++    layout.set_markup(text);
+ 
+     cr.set_source_rgb(1., 1., 1.);
+     pangocairo::functions::show_layout(&cr, &layout);
+diff --git a/src/ui/mod.rs b/src/ui/mod.rs
+index c194a24..a5fc607 100644
+--- a/src/ui/mod.rs
++++ b/src/ui/mod.rs
+@@ -3,4 +3,5 @@ pub mod exit_confirm_dialog;
+ pub mod hotkey_overlay;
+ pub mod mru;
+ pub mod screen_transition;
++pub mod screencast_status;
+ pub mod screenshot_ui;
+diff --git a/src/ui/screencast_status.rs b/src/ui/screencast_status.rs
+new file mode 100644
+index 0000000..8bb7fb0
+--- /dev/null
++++ b/src/ui/screencast_status.rs
+@@ -0,0 +1,83 @@
++use std::cell::RefCell;
++use std::collections::hash_map::Entry;
++use std::collections::HashMap;
++
++use calloop::RegistrationToken;
++use ordered_float::NotNan;
++use smithay::backend::renderer::element::Kind;
++use smithay::backend::renderer::gles::GlesTexture;
++use smithay::output::Output;
++use smithay::utils::Point;
++
++use super::config_error_notification::render_message;
++use crate::render_helpers::primary_gpu_texture::PrimaryGpuTextureRenderElement;
++use crate::render_helpers::renderer::NiriRenderer;
++use crate::render_helpers::texture::{TextureBuffer, TextureRenderElement};
++use crate::utils::output_size;
++
++#[derive(Default)]
++pub struct ScreencastStatus {
++    current: Option<(Output, bool, RegistrationToken)>,
++    buffers: RefCell<HashMap<(NotNan<f64>, bool), TextureBuffer<GlesTexture>>>,
++}
++
++impl ScreencastStatus {
++    pub fn show(
++        &mut self,
++        output: Output,
++        hidden: bool,
++        token: RegistrationToken,
++    ) -> Option<RegistrationToken> {
++        self.current
++            .replace((output, hidden, token))
++            .map(|(_, _, previous)| previous)
++    }
++
++    pub fn clear(&mut self) {
++        self.current = None;
++    }
++
++    pub fn render<R: NiriRenderer>(
++        &self,
++        renderer: &mut R,
++        output: &Output,
++    ) -> Option<PrimaryGpuTextureRenderElement> {
++        let (active_output, hidden, _) = self.current.as_ref()?;
++        if output != active_output {
++            return None;
++        }
++
++        let scale = output.current_scale().fractional_scale();
++        let key = (NotNan::new(scale).unwrap(), *hidden);
++        let mut buffers = self.buffers.borrow_mut();
++        let buffer = match buffers.entry(key) {
++            Entry::Occupied(entry) => entry.into_mut(),
++            Entry::Vacant(entry) => {
++                let (text, border) = if *hidden {
++                    ("Hidden from screencast", (0.5, 1., 0.5))
++                } else {
++                    ("Visible in screencast", (1., 0.75, 0.35))
++                };
++                let buffer =
++                    render_message(renderer.as_gles_renderer(), scale, text, border).ok()?;
++                entry.insert(buffer)
++            }
++        };
++
++        let size = buffer.logical_size();
++        let output_size = output_size(output);
++        let x = ((output_size.w - size.w) / 2.).max(0.);
++        let y = (output_size.h - size.h - 36.).max(0.);
++        let location = Point::from((x, y));
++        let location = location.to_physical_precise_round(scale).to_logical(scale);
++        let element = TextureRenderElement::from_texture_buffer(
++            buffer.clone(),
++            location,
++            1.,
++            None,
++            None,
++            Kind::Unspecified,
++        );
++        Some(PrimaryGpuTextureRenderElement(element))
++    }
++}
+diff --git a/src/window/mapped.rs b/src/window/mapped.rs
+index 8e75485..d05df0f 100644
+--- a/src/window/mapped.rs
++++ b/src/window/mapped.rs
+@@ -1,7 +1,10 @@
+ use std::cell::{Cell, Ref, RefCell};
+ use std::time::Duration;
+ 
+-use niri_config::{Color, Config, CornerRadius, GradientInterpolation, WindowRule};
++use niri_config::{
++    BlockOutFrom, BlockOutKind, BlockOutTarget, Color, Config, CornerRadius, GradientInterpolation,
++    WindowRule,
++};
+ use smithay::backend::renderer::element::surface::WaylandSurfaceRenderElement;
+ use smithay::backend::renderer::element::Kind;
+ use smithay::backend::renderer::gles::GlesRenderer;
+@@ -103,6 +106,12 @@ pub struct Mapped {
+     /// Whether this window should ignore opacity set through window rules.
+     ignore_opacity_window_rule: bool,
+ 
++    /// Whether the user hid this window from screencasts for its current lifetime.
++    hidden_from_screencast: bool,
++
++    /// Whether the configured rules already protect this window from screencasts.
++    screencast_protected: bool,
++
+     /// Buffer to draw instead of the window when it should be blocked out.
+     block_out_buffer: RefCell<SolidColorBuffer>,
+ 
+@@ -284,6 +293,7 @@ impl Mapped {
+             id: MappedId::next(),
+             credentials,
+             pre_commit_hook: hook,
++            screencast_protected: rules.block_out_from.is_some(),
+             rules,
+             need_to_recompute_rules: false,
+             needs_configure: false,
+@@ -295,6 +305,7 @@ impl Mapped {
+             is_floating: false,
+             is_window_cast_target: false,
+             ignore_opacity_window_rule: false,
++            hidden_from_screencast: false,
+             block_out_buffer: RefCell::new(SolidColorBuffer::new((0., 0.), [0., 0., 0., 1.])),
+             blur_config: config.blur,
+             animate_next_configure: false,
+@@ -328,7 +339,15 @@ impl Mapped {
+     pub fn recompute_window_rules(&mut self, rules: &[WindowRule], is_at_startup: bool) -> bool {
+         self.need_to_recompute_rules = false;
+ 
+-        let new_rules = ResolvedWindowRules::compute(rules, WindowRef::Mapped(self), is_at_startup);
++        let mut new_rules =
++            ResolvedWindowRules::compute(rules, WindowRef::Mapped(self), is_at_startup);
++        self.screencast_protected = new_rules.block_out_from.is_some();
++        if self.hidden_from_screencast {
++            new_rules.block_out_from.get_or_insert(BlockOutFrom {
++                target: BlockOutTarget::Screencast,
++                kind: BlockOutKind::Hide,
++            });
++        }
+         if new_rules == self.rules {
+             return false;
+         }
+@@ -391,6 +410,19 @@ impl Mapped {
+         self.ignore_opacity_window_rule = !self.ignore_opacity_window_rule;
+     }
+ 
++    /// Toggle temporary protection and report whether the window is now hidden.
++    pub fn toggle_screencast_visibility(&mut self) -> bool {
++        if self.screencast_protected {
++            self.need_to_recompute_rules |= self.hidden_from_screencast;
++            self.hidden_from_screencast = false;
++            return true;
++        }
++
++        self.hidden_from_screencast = !self.hidden_from_screencast;
++        self.need_to_recompute_rules = true;
++        self.hidden_from_screencast
++    }
++
+     pub fn set_is_focused(&mut self, is_focused: bool) {
+         if self.is_focused == is_focused {
+             return;

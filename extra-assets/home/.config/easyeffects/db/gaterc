@@ -1,0 +1,13 @@
+[sie][Gate#0]
+attack=40
+curveThreshold=-37
+dry=-100
+hpfFrequency=100
+hpfMode=2
+lpfFrequency=1000
+lpfMode=2
+reduction=-72
+release=350
+sidechainLookahead=8
+sidechainMode=1
+wet=0

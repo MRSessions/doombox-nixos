@@ -1,0 +1,93 @@
+    window-rule {
+        geometry-corner-radius 20 // Set every window radius to 20
+        clip-to-geometry true
+    }
+
+    window-rule {
+        background-effect {
+          blur true
+          xray false
+        }
+    }
+
+    // Draw Kitty's focus ring around its transparent terminal background.
+    window-rule {
+        match app-id="^kitty$"
+        draw-border-with-background false
+    }
+
+    window-rule {
+        match app-id="^([.]scrcpy-wrapped|scrcpy)$" title="^FiiO M21$"
+        default-column-width { fixed 800; }
+        default-window-height { fixed 1424; }
+    }
+
+    // Floating Noctalia settings window.
+    window-rule {
+        match app-id="dev.noctalia.Noctalia"
+        open-floating true
+        default-column-width { fixed 1080; }
+        default-window-height { fixed 920; }
+    }
+
+    // if you use steam you will probably like these
+    window-rule {
+        match app-id="steam"
+        exclude title=r#"^[Ss]team$"#
+        open-floating true
+    }
+
+    window-rule {
+       match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+       default-floating-position x=10 y=10 relative-to="bottom-right"
+       open-focused false
+    }
+
+    // Keep dedicated AI tools out of desktop captures.
+    window-rule {
+        match app-id=r#"(?i)^(chatgpt|com\.openai\.chatgpt|codex|openai-codex|com\.openai\.codex)$"#
+        match app-id=r#"(?i)^(antigravity|google-antigravity|com\.google\.antigravity)$"#
+        match app-id=r#"(?i)^(orca|orca-ide)$"#
+        match app-id=r#"(?i)^(claude|claude-desktop|com\.anthropic\.claude)$"#
+        match app-id=r#"(?i)^(lmstudio|lm-studio|ai\.lmstudio\.app)$"#
+        block-out-from "screen-capture" kind="hide"
+    }
+
+    // Keep Discord names private in screenshots and screen shares.
+    window-rule {
+        match app-id=r#"(?i)^(dev\.overlayed\.overlayed|overlayed)$"#
+        block-out-from "screen-capture" kind="hide"
+    }
+
+    // Float the voice overlay without taking focus from the game.
+    window-rule {
+        match app-id="^Overlayed$" title="^Overlayed - Main$"
+        default-column-width { fixed 250; }
+        default-window-height { fixed 190; }
+        open-floating true
+        open-focused false
+        default-floating-position x=16 y=16 relative-to="top-left"
+        focus-ring { off; }
+        border { off; }
+        shadow { off; }
+        background-effect { blur false; }
+    }
+
+    // Keep the Bitwarden vault out of desktop captures.
+    window-rule {
+        match app-id=r#"(?i)^(bitwarden|bitwarden-desktop|com\.bitwarden\.desktop)$"#
+        block-out-from "screen-capture" kind="hide"
+    }
+
+    layer-rule {
+        match namespace="^noctalia-wallpaper"
+        place-within-backdrop true
+    }
+
+    layer-rule {
+        match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+        background-effect {
+          xray false
+          // blur false
+        }
+    }

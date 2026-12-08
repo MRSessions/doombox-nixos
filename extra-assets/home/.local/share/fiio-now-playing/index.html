@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FiiO now playing</title>
+  <link rel="stylesheet" href="/overlay.css">
+  <script src="/overlay.js" defer></script>
+</head>
+<body>
+  <main class="overlay" hidden>
+    <div class="sleeve" aria-hidden="true"></div>
+    <div class="record" aria-hidden="true">
+      <div class="label"><img id="cover" alt="" hidden></div>
+    </div>
+    <div class="track" aria-live="polite">
+      <div class="status" id="status">Now playing</div>
+      <div class="title" id="title"></div>
+      <div class="artist" id="artist" hidden></div>
+    </div>
+  </main>
+</body>
+</html>

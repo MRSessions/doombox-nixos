@@ -1,0 +1,22 @@
+[Presets]
+lastLoadedInputPreset=AT2020 - Podcast Voice
+
+[StreamInputs]
+inputDevice=alsa_input.usb-Focusrite_Scarlett_Solo_USB_Y7DF2CK25F52AC-00.HiFi__Mic1__source
+mostUsedPresets=AT2020 - Podcast Voice,AT2020 - Natural Voice,microphone
+plugins=rnnoise#0,gate#0,autogain#0,stereo_tools#0,equalizer#0,compressor#0,limiter#0
+useDefaultInputDevice=false
+usedPresets=microphone:4,AT2020 - Natural Voice:4,AT2020 - Podcast Voice:11
+visiblePage=pluginsPage
+visiblePlugin=gate#0
+
+[StreamOutputs]
+blocklist=OBS-Monitor,scrcpy
+outputDevice=alsa_output.usb-Generic_USB_Audio-00.HiFi__Speaker__sink
+visiblePage=pluginsPage
+
+[Window]
+autostartOnLogin=true
+height=1424
+visiblePage=inputPage
+width=1708

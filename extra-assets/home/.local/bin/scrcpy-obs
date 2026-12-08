@@ -1,0 +1,95 @@
+#!/etc/doombox-streaming/python
+"""Mirror the USB FiiO with isolated OBS audio and a single persistent window."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+MODULES = [
+    ("sinks", "fiio_usb", "module-null-sink", 'sink_name=fiio_usb sink_properties="device.description=FiiO_USB_Music node.virtual=true" rate=48000 channels=2 channel_map=front-left,front-right'),
+    ("sources", "fiio_usb_input", "module-remap-source", 'master=fiio_usb.monitor source_name=fiio_usb_input source_properties="device.description=FiiO_USB_Music" channels=2 channel_map=front-left,front-right'),
+]
+
+
+def parse_devices(text):
+    devices = []
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) < 2 or fields[0] == "List":
+            continue
+        entry = {"serial": fields[0], "state": fields[1]}
+        entry.update(field.split(":", 1) for field in fields[2:] if ":" in field)
+        devices.append(entry)
+    return devices
+
+
+def choose_device(devices, transport_id=None):
+    candidates = [d for d in devices if d["state"] == "device" and "usb" in d and d.get("model") == "FiiO_M21"]
+    if transport_id is not None:
+        candidates = [d for d in candidates if d.get("transport_id") == str(transport_id)]
+    if len(candidates) != 1:
+        raise RuntimeError("Connect and authorize exactly one FiiO M21 over USB.")
+    selected = candidates[0]
+    if not selected.get("transport_id", "").isdigit():
+        raise RuntimeError("The FiiO connection has no valid ADB transport ID.")
+    if sum(d["serial"] == selected["serial"] for d in devices) != 1:
+        raise RuntimeError("Another Android device has the same USB serial as the FiiO; disconnect that device first.")
+    return selected
+
+
+def existing_fiio_pid():
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if proc.stat().st_uid != os.getuid() or (proc / "comm").read_text().strip() != "scrcpy":
+                continue
+            args = (proc / "cmdline").read_bytes().split(b"\0")
+            if b"--window-title=FiiO M21" in args:
+                return int(proc.name)
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def main():
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
+    lock_fd = os.open(runtime / "fiio-scrcpy.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("FiiO scrcpy is already open.", flush=True)
+        return 0
+    # Preserve the lock after replacing this launcher with scrcpy.
+    os.set_inheritable(lock_fd, True)
+    pid = existing_fiio_pid()
+    if pid is not None:
+        print(f"FiiO scrcpy is already open (PID {pid}); keeping that window.", flush=True)
+        return 0
+    result = subprocess.run(["/run/current-system/sw/bin/adb", "devices", "-l"], check=True, capture_output=True, text=True, timeout=10)
+    device = choose_device(parse_devices(result.stdout), os.environ.get("FIIO_ADB_TRANSPORT_ID"))
+    model = subprocess.run(["/run/current-system/sw/bin/adb", "-t", device["transport_id"], "shell", "getprop", "ro.product.model"], check=True, capture_output=True, text=True, timeout=10).stdout.strip()
+    if model != "FiiO M21":
+        raise RuntimeError("The selected USB transport is no longer the FiiO M21.")
+    for kind, name, module, arguments in MODULES:
+        devices = json.loads(subprocess.check_output(["/run/current-system/sw/bin/pactl", "-f", "json", "list", kind], timeout=10))
+        if not any(d["name"] == name for d in devices):
+            subprocess.run(["/run/current-system/sw/bin/pactl", "load-module", module, *shlex.split(arguments)], check=True, stdout=subprocess.DEVNULL, timeout=10)
+    os.environ["SDL_AUDIO_DRIVER"] = "pipewire"
+    os.environ["PIPEWIRE_NODE"] = "fiio_usb"
+    os.environ["PIPEWIRE_PROPS"] = "node.dont-fallback=true"
+    print(f"Opening FiiO M21 USB transport {device['transport_id']} with OBS audio routing.", flush=True)
+    os.execv("/run/current-system/sw/bin/scrcpy", [
+        "scrcpy", "--serial=" + device["serial"], "--require-audio",
+        "--window-title=FiiO M21", "--window-borderless",
+        "--window-width=801", "--window-height=1424", *sys.argv[1:],
+    ])
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as error:
+        print(f"FiiO scrcpy: {error}", file=sys.stderr, flush=True)
+        sys.exit(1)

@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Make the remapped Caps Lock repeat in Niri's XWayland applications."""
+
+from time import monotonic, sleep
+
+from Xlib import X, XK, display
+
+# XWayland adds 8 to the Linux KEY_CAPSLOCK code (58).
+caps = 66
+backspace = XK.string_to_keysym("BackSpace")
+server = display.Display()
+try:
+    # The X server can accept connections before it receives Niri's keymap.
+    deadline = monotonic() + 10
+    while server.get_keyboard_mapping(caps, 1)[0][0] != backspace:
+        if monotonic() >= deadline:
+            break
+        sleep(0.1)
+    else:
+        server.change_keyboard_control(key=caps, auto_repeat_mode=X.AutoRepeatModeOn)
+        server.sync()
+finally:
+    server.close()

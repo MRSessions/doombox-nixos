@@ -1,0 +1,44 @@
+#!/etc/doombox-streaming/python
+"""Send a media button to the USB-connected FiiO M21."""
+import subprocess
+import sys
+
+
+def adb(*args):
+    return subprocess.run(
+        ["/run/current-system/sw/bin/adb", *args], check=True, capture_output=True, text=True, timeout=5
+    ).stdout
+
+
+def fiio_transport(devices):
+    transports = []
+    for line in devices.splitlines():
+        fields = line.split()
+        if len(fields) < 2 or fields[1] != "device":
+            continue
+        info = dict(field.split(":", 1) for field in fields[2:] if ":" in field)
+        if info.get("usb") and info.get("model") == "FiiO_M21":
+            transports.append(info.get("transport_id", ""))
+
+    if len(transports) != 1 or not transports[0].isdigit():
+        raise RuntimeError("Connect and authorize exactly one FiiO M21 over USB.")
+    return transports[0]
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ("previous", "play-pause", "next"):
+        sys.exit("Usage: fiio-media {previous|play-pause|next}")
+    transport = fiio_transport(adb("devices", "-l"))
+    target = ("-t", transport, "shell")
+    if adb(*target, "getprop", "ro.product.model").strip() != "FiiO M21":
+        raise RuntimeError("The selected USB transport is no longer the FiiO M21.")
+    adb(*target, "cmd", "media_session", "dispatch", sys.argv[1])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"FiiO media: {error.stderr.strip() or 'ADB command failed.'}")
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        sys.exit(f"FiiO media: {error}")

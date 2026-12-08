@@ -1,0 +1,19 @@
+{
+  "Author": "Local",
+  "Name": "Twitch Stream Viewers",
+  "Description": "Show the current viewer count for your Twitch stream.",
+  "Version": "1.0.0",
+  "Category": "Twitch",
+  "Icon": "icons/viewers",
+  "CodePathLin": "plugin.py",
+  "OS": [{"Platform": "linux"}],
+  "Actions": [{
+    "UUID": "local.doombox.twitch-stream-viewers.count",
+    "Name": "Twitch Viewers",
+    "Icon": "icons/viewers",
+    "Tooltip": "Show the current Twitch viewer count or Offline.",
+    "Controllers": ["Keypad"],
+    "SupportedInMultiActions": false,
+    "States": [{"Image": "icons/viewers", "ShowTitle": false}]
+  }]
+}

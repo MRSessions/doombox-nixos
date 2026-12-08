@@ -1,0 +1,7 @@
+[sie][Compressor#0]
+attack=10
+makeup=3
+ratio=2.5
+release=120
+sidechainMode=1
+threshold=-24

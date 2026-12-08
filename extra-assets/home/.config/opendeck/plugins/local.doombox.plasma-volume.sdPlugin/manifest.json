@@ -1,0 +1,23 @@
+{
+  "Author": "Local",
+  "Name": "Plasma Audio",
+  "Description": "System volume and mute on KDE Plasma and Niri, with a live volume meter.",
+  "Version": "1.0.0",
+  "Category": "Plasma Audio",
+  "Icon": "icons/volume",
+  "CodePathLin": "plugin.mjs",
+  "OS": [{"Platform": "linux"}],
+  "Actions": [{
+    "UUID": "local.doombox.plasma-volume.output",
+    "Name": "System Audio",
+    "Icon": "icons/volume",
+    "Tooltip": "Turn to adjust system volume. Press to toggle mute.",
+    "Controllers": ["Encoder"],
+    "States": [{"Image": "icons/volume-key"}],
+    "Encoder": {
+      "layout": "layouts/volume-meter.json",
+      "Icon": "icons/volume",
+      "TriggerDescription": {"Rotate": "Adjust system volume", "Push": "Toggle system mute"}
+    }
+  }]
+}
