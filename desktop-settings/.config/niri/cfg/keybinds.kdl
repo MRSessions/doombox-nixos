@@ -90,8 +90,8 @@ binds {
     // ─── Workspace Switching ───
     Mod+Up                              { focus-window-or-workspace-up; }
     Mod+Down                            { focus-window-or-workspace-down; }
-    Mod+Ctrl+Up                         { move-window-to-workspace-up; }
-    Mod+Ctrl+Down                       { move-window-to-workspace-down; }
+    Mod+Ctrl+Up                         { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+Down                       { move-window-down-or-to-workspace-down; }
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp                   cooldown-ms=150 { focus-workspace-up; }
     Mod+CTRL+WheelScrollDown            cooldown-ms=150 { move-column-to-workspace-down; }
